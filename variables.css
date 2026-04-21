@@ -1,0 +1,44 @@
+:root {
+  /* Dark Pastel Palette */
+  --bg-base:        #1a1a22;
+  --bg-surface:     #22222e;
+  --bg-elevated:    #2a2a38;
+  --bg-card:        #252533;
+
+  --pastel-rose:    #e8b4c2;
+  --pastel-mauve:   #c9b4d8;
+  --pastel-sage:    #a8c4b8;
+  --pastel-peach:   #e8c9a8;
+  --pastel-sky:     #a8c4d8;
+  --pastel-lavender:#d4c4e8;
+
+  --accent-primary: #e8b4c2;
+  --accent-hover:   #d89aad;
+  --accent-muted:   rgba(232,180,194,0.15);
+
+  --text-primary:   #f0ece8;
+  --text-secondary: #b8b4c0;
+  --text-muted:     #7a7888;
+  --text-on-accent: #1a1a22;
+
+  --border:         rgba(255,255,255,0.08);
+  --border-hover:   rgba(232,180,194,0.35);
+
+  --shadow-sm:  0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md:  0 8px 32px rgba(0,0,0,0.5);
+  --shadow-lg:  0 20px 60px rgba(0,0,0,0.6);
+
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+
+  --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
+  --transition-slow: 0.5s cubic-bezier(0.4,0,0.2,1);
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  --header-h: 72px;
+  --announce-h: 36px;
+  --container: 1280px;
+}

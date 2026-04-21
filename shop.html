@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sklep — VELOUR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/reset.css"/>
+  <link rel="stylesheet" href="css/variables.css"/>
+  <link rel="stylesheet" href="css/layout.css"/>
+  <link rel="stylesheet" href="css/components.css"/>
+  <link rel="stylesheet" href="css/animations.css"/>
+</head>
+<body>
+
+  <div class="announcement-bar">
+    <span>Darmowa dostawa od 299 zł &nbsp;·&nbsp; Zwroty do 30 dni &nbsp;·&nbsp; Nowa kolekcja SS2025 już dostępna</span>
+  </div>
+
+  <header class="header" id="header">
+    <div class="header__inner container">
+      <button class="nav-toggle" id="navToggle" aria-label="Otwórz menu"><span></span><span></span><span></span></button>
+      <a href="index.html" class="logo">VELOUR</a>
+      <nav class="nav" id="mainNav">
+        <ul class="nav__list">
+          <li class="nav__item"><a href="index.html" class="nav__link">Strona główna</a></li>
+          <li class="nav__item"><a href="shop.html" class="nav__link">Sklep</a></li>
+          <li class="nav__item"><a href="shop.html?cat=new" class="nav__link">Nowości</a></li>
+          <li class="nav__item"><a href="shop.html?cat=sale" class="nav__link nav__link--sale">Sale</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <button class="icon-btn" id="searchToggle" aria-label="Szukaj">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <a href="account.html" class="icon-btn" aria-label="Konto">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+        <button class="icon-btn cart-btn" id="cartToggle" aria-label="Koszyk">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+    <div class="search-bar" id="searchBar">
+      <div class="container">
+        <input type="search" class="search-bar__input" placeholder="Szukaj produktów..." id="searchInput"/>
+        <button class="search-bar__close" id="searchClose">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <p class="page-hero__eyebrow">Odkryj</p>
+      <h1 id="shopTitle">Wszystkie produkty</h1>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Strona główna</a>
+      <span>›</span>
+      <span id="breadcrumbCat">Sklep</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="shop-layout">
+
+      <!-- FILTERS -->
+      <aside class="filters" id="filtersPanel">
+        <h3>Filtry</h3>
+
+        <div class="filter-group">
+          <p class="filter-group__title">Kategoria</p>
+          <label class="filter-option">
+            <input type="radio" name="cat" value="all" checked onchange="applyFilters()"/> Wszystkie
+          </label>
+          <label class="filter-option">
+            <input type="radio" name="cat" value="sukienki" onchange="applyFilters()"/> Sukienki & Spódnice
+          </label>
+          <label class="filter-option">
+            <input type="radio" name="cat" value="bluzki" onchange="applyFilters()"/> Bluzki & Swetry
+          </label>
+          <label class="filter-option">
+            <input type="radio" name="cat" value="spodnie" onchange="applyFilters()"/> Spodnie
+          </label>
+          <label class="filter-option">
+            <input type="radio" name="cat" value="plaszcze" onchange="applyFilters()"/> Płaszcze
+          </label>
+          <label class="filter-option">
+            <input type="radio" name="cat" value="marynarki" onchange="applyFilters()"/> Marynarki
+          </label>
+          <label class="filter-option">
+            <input type="radio" name="cat" value="akcesoria" onchange="applyFilters()"/> Akcesoria
+          </label>
+        </div>
+
+        <div class="filter-group">
+          <p class="filter-group__title">Cena (zł)</p>
+          <div class="price-range">
+            <span id="priceMin">0</span>
+            <input type="range" id="priceRange" min="0" max="1200" value="1200" step="50" oninput="updatePriceLabel(this)"/>
+            <span id="priceMax">1200</span>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <p class="filter-group__title">Kolekcja</p>
+          <label class="filter-option">
+            <input type="checkbox" value="new" onchange="applyFilters()"/> Nowości
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" value="sale" onchange="applyFilters()"/> Wyprzedaż
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" value="premium" onchange="applyFilters()"/> Premium
+          </label>
+        </div>
+
+        <div class="filter-group">
+          <p class="filter-group__title">Rozmiar</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <button class="size-btn" onclick="toggleSizeFilter(this,'XS')">XS</button>
+            <button class="size-btn" onclick="toggleSizeFilter(this,'S')">S</button>
+            <button class="size-btn" onclick="toggleSizeFilter(this,'M')">M</button>
+            <button class="size-btn" onclick="toggleSizeFilter(this,'L')">L</button>
+            <button class="size-btn" onclick="toggleSizeFilter(this,'XL')">XL</button>
+          </div>
+        </div>
+
+        <button class="btn btn--ghost btn--full btn--sm" onclick="clearFilters()" style="margin-top:8px">
+          Wyczyść filtry
+        </button>
+      </aside>
+
+      <!-- PRODUCTS -->
+      <div>
+        <div class="shop-header">
+          <p class="shop-header__count" id="productCount">Pokazuje 0 produktów</p>
+          <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+            <option value="default">Sortuj: Domyślnie</option>
+            <option value="price-asc">Cena: rosnąco</option>
+            <option value="price-desc">Cena: malejąco</option>
+            <option value="name">Nazwa: A–Z</option>
+            <option value="rating">Ocena</option>
+          </select>
+        </div>
+
+        <div class="products-grid" id="shopGrid"></div>
+
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" style="margin-top:64px">
+    <div class="container">
+      <div class="footer__bottom">
+        <p>© 2025 VELOUR. Wszelkie prawa zastrzeżone.</p>
+        <div class="footer__legal">
+          <a href="privacy.html">Polityka prywatności</a>
+          <a href="terms.html">Regulamin</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer__overlay" id="cartOverlay"></div>
+    <div class="cart-drawer__panel">
+      <div class="cart-drawer__header">
+        <h3>Koszyk (<span id="cartItemCount">0</span>)</h3>
+        <button class="cart-drawer__close" id="cartClose">✕</button>
+      </div>
+      <div class="cart-drawer__items" id="cartItems">
+        <div class="cart-empty" id="cartEmpty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <p>Twój koszyk jest pusty</p>
+          <a href="shop.html" class="btn btn--primary" onclick="closeCart()">Przejdź do sklepu</a>
+        </div>
+      </div>
+      <div class="cart-drawer__footer" id="cartFooter" style="display:none">
+        <div class="cart-summary">
+          <div class="cart-summary__row"><span>Suma częściowa</span><span id="cartSubtotal">0 zł</span></div>
+          <div class="cart-summary__row"><span>Dostawa</span><span id="cartShipping">Darmowa</span></div>
+          <div class="cart-summary__row cart-summary__row--total"><span>Razem</span><span id="cartTotal">0 zł</span></div>
+        </div>
+        <a href="checkout.html" class="btn btn--primary btn--full">Zamów</a>
+        <button class="btn btn--ghost btn--full" onclick="closeCart()">Kontynuuj zakupy</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="productModal">
+      <button class="modal__close" id="modalClose">✕</button>
+      <div class="modal__content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

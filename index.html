@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="VELOUR — sklep z odzieżą premium. Odkryj kolekcje z duszy stworzone dla tych, którzy cenią jakość." />
+  <title>VELOUR — Premium Fashion Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="announcement-bar">
+    <span>Darmowa dostawa od 299 zł &nbsp;·&nbsp; Zwroty do 30 dni &nbsp;·&nbsp; Nowa kolekcja SS2025 już dostępna</span>
+  </div>
+
+  <!-- HEADER / NAV -->
+  <header class="header" id="header">
+    <div class="header__inner container">
+      <button class="nav-toggle" id="navToggle" aria-label="Otwórz menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <a href="index.html" class="logo">VELOUR</a>
+
+      <nav class="nav" id="mainNav">
+        <ul class="nav__list">
+          <li class="nav__item nav__item--dropdown">
+            <a href="shop.html" class="nav__link">Kolekcje <svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></a>
+            <div class="dropdown">
+              <div class="dropdown__col">
+                <h4 class="dropdown__title">Dla niej</h4>
+                <a href="shop.html?cat=sukienki">Sukienki</a>
+                <a href="shop.html?cat=bluzki">Bluzki & Koszule</a>
+                <a href="shop.html?cat=spodnie">Spodnie</a>
+                <a href="shop.html?cat=plaszcze">Płaszcze</a>
+              </div>
+              <div class="dropdown__col">
+                <h4 class="dropdown__title">Dla niego</h4>
+                <a href="shop.html?cat=koszule">Koszule</a>
+                <a href="shop.html?cat=spodnie-m">Spodnie</a>
+                <a href="shop.html?cat=marynarki">Marynarki</a>
+                <a href="shop.html?cat=akcesoria">Akcesoria</a>
+              </div>
+              <div class="dropdown__col">
+                <h4 class="dropdown__title">Okazje</h4>
+                <a href="shop.html?cat=new">Nowości</a>
+                <a href="shop.html?cat=sale" class="sale-link">Wyprzedaż</a>
+                <a href="shop.html?cat=premium">Linia Premium</a>
+              </div>
+              <div class="dropdown__image">
+                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=300&q=80" alt="Kolekcja SS2025" loading="lazy"/>
+                <span>Kolekcja SS2025</span>
+              </div>
+            </div>
+          </li>
+          <li class="nav__item"><a href="shop.html?cat=new" class="nav__link">Nowości</a></li>
+          <li class="nav__item"><a href="shop.html?cat=sale" class="nav__link nav__link--sale">Sale</a></li>
+          <li class="nav__item"><a href="about.html" class="nav__link">O nas</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" id="searchToggle" aria-label="Szukaj">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <a href="account.html" class="icon-btn" aria-label="Konto">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+        <button class="icon-btn cart-btn" id="cartToggle" aria-label="Koszyk">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- SEARCH BAR -->
+    <div class="search-bar" id="searchBar">
+      <div class="container">
+        <input type="search" class="search-bar__input" placeholder="Szukaj produktów..." id="searchInput" />
+        <button class="search-bar__close" id="searchClose">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAV OVERLAY -->
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero__slides" id="heroSlides">
+      <div class="hero__slide hero__slide--active" style="background-image:url('https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1600&q=80')">
+        <div class="hero__content">
+          <span class="hero__eyebrow animate-in" style="--delay:0.2s">Nowa kolekcja</span>
+          <h1 class="hero__title animate-in" style="--delay:0.4s">Wiosna<br/><em>w odcieniach</em><br/>pasji</h1>
+          <p class="hero__desc animate-in" style="--delay:0.6s">Odkryj ubrania stworzone z myślą<br/>o kobietach, które wiedzą, czego chcą.</p>
+          <div class="hero__cta animate-in" style="--delay:0.8s">
+            <a href="shop.html" class="btn btn--primary">Odkryj kolekcję</a>
+            <a href="shop.html?cat=new" class="btn btn--ghost">Nowości</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero__slide" style="background-image:url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1600&q=80')">
+        <div class="hero__content">
+          <span class="hero__eyebrow">Linia Premium</span>
+          <h1 class="hero__title">Elegancja<br/><em>bez</em><br/>kompromisów</h1>
+          <p class="hero__desc">Materiały najwyższej jakości,<br/>kroje szyte na miarę marzeń.</p>
+          <div class="hero__cta">
+            <a href="shop.html?cat=premium" class="btn btn--primary">Kolekcja Premium</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero__dots" id="heroDots">
+      <button class="hero__dot hero__dot--active" data-index="0"></button>
+      <button class="hero__dot" data-index="1"></button>
+    </div>
+    <button class="hero__arrow hero__arrow--prev" id="heroPrev">&#8592;</button>
+    <button class="hero__arrow hero__arrow--next" id="heroNext">&#8594;</button>
+  </section>
+
+  <!-- CATEGORY STRIP -->
+  <section class="categories container section-gap">
+    <div class="categories__grid">
+      <a href="shop.html?cat=new" class="category-card">
+        <div class="category-card__img" style="background-image:url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80')"></div>
+        <div class="category-card__body">
+          <h3>Nowości</h3>
+          <span>Zobacz wszystkie →</span>
+        </div>
+      </a>
+      <a href="shop.html?cat=sukienki" class="category-card category-card--tall">
+        <div class="category-card__img" style="background-image:url('https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&q=80')"></div>
+        <div class="category-card__body">
+          <h3>Sukienki</h3>
+          <span>Zobacz wszystkie →</span>
+        </div>
+      </a>
+      <a href="shop.html?cat=premium" class="category-card">
+        <div class="category-card__img" style="background-image:url('https://images.unsplash.com/photo-1544441893-675973e31985?w=600&q=80')"></div>
+        <div class="category-card__body">
+          <h3>Linia Premium</h3>
+          <span>Zobacz wszystkie →</span>
+        </div>
+      </a>
+      <a href="shop.html?cat=akcesoria" class="category-card">
+        <div class="category-card__img" style="background-image:url('https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80')"></div>
+        <div class="category-card__body">
+          <h3>Akcesoria</h3>
+          <span>Zobacz wszystkie →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="products-section section-gap" id="featured">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">Wybrane dla ciebie</p>
+          <h2 class="section-title">Bestsellery</h2>
+        </div>
+        <a href="shop.html" class="link-arrow">Wszystkie produkty →</a>
+      </div>
+      <div class="products-grid" id="productsGrid">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMO BANNER -->
+  <section class="promo-banner section-gap">
+    <div class="promo-banner__inner container">
+      <div class="promo-banner__text">
+        <span class="promo-banner__tag">Limitowana oferta</span>
+        <h2 class="promo-banner__title">Do <span class="accent">−30%</span><br/>na wybraną kolekcję</h2>
+        <p>Skorzystaj z wyjątkowej okazji zanim zapasy się skończą. Oferta ważna do końca miesiąca.</p>
+        <a href="shop.html?cat=sale" class="btn btn--primary">Przejdź do wyprzedaży</a>
+      </div>
+      <div class="promo-banner__img">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&q=80" alt="Wyprzedaż" loading="lazy"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW ARRIVALS -->
+  <section class="products-section section-gap">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">Właśnie trafiło</p>
+          <h2 class="section-title">Nowości</h2>
+        </div>
+        <a href="shop.html?cat=new" class="link-arrow">Wszystkie nowości →</a>
+      </div>
+      <div class="products-grid" id="newArrivalsGrid">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- USP STRIP -->
+  <section class="usp-strip section-gap">
+    <div class="container">
+      <div class="usp-strip__grid">
+        <div class="usp-item">
+          <div class="usp-item__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+          <h4>Darmowa dostawa</h4>
+          <p>Przy zamówieniach od 299 zł. Wysyłka w 24h.</p>
+        </div>
+        <div class="usp-item">
+          <div class="usp-item__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h4>Zwroty 30 dni</h4>
+          <p>Nie satysfakcjonuje? Zwróć bez pytań.</p>
+        </div>
+        <div class="usp-item">
+          <div class="usp-item__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h4>Bezpieczne płatności</h4>
+          <p>SSL, Blik, karty, PayU, Apple Pay.</p>
+        </div>
+        <div class="usp-item">
+          <div class="usp-item__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.06 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 9.11A16 16 0 0 0 14.91 16.91l1.2-1.21a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <h4>Wsparcie 7 dni</h4>
+          <p>Nasz zespół jest dostępny codziennie.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials section-gap">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">Co mówią klienci</p>
+          <h2 class="section-title">Opinie</h2>
+        </div>
+      </div>
+      <div class="testimonials__grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Jakość materiałów absolutnie niesamowita. Sukienka wyglądała dokładnie tak jak na zdjęciach. Już zamówiłam kolejną!"</p>
+          <div class="testimonial-card__author">
+            <img src="https://i.pravatar.cc/48?img=47" alt="Anna K." loading="lazy"/>
+            <div><strong>Anna K.</strong><span>Warszawa</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Obsługa klienta na najwyższym poziomie. Paczka dotarła następnego dnia. Bardzo polecam VELOUR wszystkim znajomym."</p>
+          <div class="testimonial-card__author">
+            <img src="https://i.pravatar.cc/48?img=23" alt="Marta W." loading="lazy"/>
+            <div><strong>Marta W.</strong><span>Kraków</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★☆</div>
+          <p>"Kolekcja premium jest strzałem w dziesiątkę. Każdy element przemyślany, tkaniny luksusowe. Wreszcie moda bez kompromisów."</p>
+          <div class="testimonial-card__author">
+            <img src="https://i.pravatar.cc/48?img=32" alt="Zofia M." loading="lazy"/>
+            <div><strong>Zofia M.</strong><span>Wrocław</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter section-gap">
+    <div class="container">
+      <div class="newsletter__inner">
+        <div class="newsletter__text">
+          <h2>Bądź pierwsza(-y) <em>w kolejce</em></h2>
+          <p>Zapisz się na newsletter i otrzymaj 10% zniżki na pierwsze zamówienie oraz ekskluzywny dostęp do nowych kolekcji.</p>
+        </div>
+        <form class="newsletter__form" id="newsletterForm">
+          <input type="email" placeholder="Twój adres e-mail" class="newsletter__input" required />
+          <button type="submit" class="btn btn--primary">Zapisz się</button>
+        </form>
+        <p class="newsletter__disclaimer">Bez spamu. W każdej chwili możesz się wypisać.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="index.html" class="logo">VELOUR</a>
+          <p>Moda dla tych, którzy wiedzą, czego chcą. Jakość, styl i etyczna produkcja.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram" class="social-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" aria-label="Facebook" class="social-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" aria-label="Pinterest" class="social-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.76 1.23-5.22 1.23-5.22s-.31-.63-.31-1.57c0-1.47.85-2.57 1.91-2.57.9 0 1.34.68 1.34 1.49 0 .91-.58 2.27-.88 3.53-.25 1.05.52 1.91 1.55 1.91 1.86 0 3.3-1.96 3.3-4.79 0-2.51-1.8-4.26-4.38-4.26-2.98 0-4.73 2.23-4.73 4.54 0 .9.35 1.86.78 2.38.09.1.1.19.07.3-.08.32-.25 1.05-.28 1.19-.04.19-.14.23-.32.14-1.25-.58-2.03-2.42-2.03-3.89 0-3.15 2.29-6.05 6.61-6.05 3.47 0 6.16 2.47 6.16 5.77 0 3.45-2.17 6.22-5.18 6.22-1.01 0-1.97-.53-2.3-1.14l-.62 2.33c-.23.87-.84 1.96-1.25 2.62.94.29 1.94.45 2.97.45 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer__links">
+          <div class="footer__col">
+            <h4>Kolekcje</h4>
+            <a href="shop.html?cat=sukienki">Sukienki</a>
+            <a href="shop.html?cat=bluzki">Bluzki</a>
+            <a href="shop.html?cat=spodnie">Spodnie</a>
+            <a href="shop.html?cat=premium">Premium</a>
+            <a href="shop.html?cat=sale">Wyprzedaż</a>
+          </div>
+          <div class="footer__col">
+            <h4>Pomoc</h4>
+            <a href="faq.html">FAQ</a>
+            <a href="returns.html">Zwroty & Wymiana</a>
+            <a href="shipping.html">Dostawa</a>
+            <a href="size-guide.html">Rozmiarówka</a>
+            <a href="contact.html">Kontakt</a>
+          </div>
+          <div class="footer__col">
+            <h4>Firma</h4>
+            <a href="about.html">O nas</a>
+            <a href="sustainability.html">Zrównoważony rozwój</a>
+            <a href="press.html">Prasa</a>
+            <a href="careers.html">Kariera</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2025 VELOUR. Wszelkie prawa zastrzeżone.</p>
+        <div class="footer__legal">
+          <a href="privacy.html">Polityka prywatności</a>
+          <a href="terms.html">Regulamin</a>
+          <a href="cookies.html">Cookies</a>
+        </div>
+        <div class="payment-icons">
+          <span class="payment-icon">BLIK</span>
+          <span class="payment-icon">VISA</span>
+          <span class="payment-icon">MC</span>
+          <span class="payment-icon">PayU</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer__overlay" id="cartOverlay"></div>
+    <div class="cart-drawer__panel">
+      <div class="cart-drawer__header">
+        <h3>Koszyk (<span id="cartItemCount">0</span>)</h3>
+        <button class="cart-drawer__close" id="cartClose">✕</button>
+      </div>
+      <div class="cart-drawer__items" id="cartItems">
+        <div class="cart-empty" id="cartEmpty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <p>Twój koszyk jest pusty</p>
+          <a href="shop.html" class="btn btn--primary" onclick="closeCart()">Przejdź do sklepu</a>
+        </div>
+      </div>
+      <div class="cart-drawer__footer" id="cartFooter" style="display:none">
+        <div class="cart-summary">
+          <div class="cart-summary__row"><span>Suma częściowa</span><span id="cartSubtotal">0 zł</span></div>
+          <div class="cart-summary__row"><span>Dostawa</span><span id="cartShipping">Darmowa</span></div>
+          <div class="cart-summary__row cart-summary__row--total"><span>Razem</span><span id="cartTotal">0 zł</span></div>
+        </div>
+        <a href="checkout.html" class="btn btn--primary btn--full">Zamów (płatność)</a>
+        <button class="btn btn--ghost btn--full" onclick="closeCart()">Kontynuuj zakupy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <!-- PRODUCT QUICK VIEW MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="productModal">
+      <button class="modal__close" id="modalClose">✕</button>
+      <div class="modal__content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- COOKIE BANNER -->
+  <div class="cookie-banner" id="cookieBanner">
+    <div class="cookie-banner__inner">
+      <p>Używamy plików cookie, aby zapewnić Ci najlepsze doświadczenie zakupowe. <a href="cookies.html">Dowiedz się więcej</a></p>
+      <div class="cookie-banner__actions">
+        <button class="btn btn--ghost btn--sm" id="cookieDecline">Tylko niezbędne</button>
+        <button class="btn btn--primary btn--sm" id="cookieAccept">Akceptuję</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
